@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0072bc" />
+  <title>Objetivo — POERJ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/public/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="/public/html/index.html" class="logo" aria-label="POERJ — página inicial">
+        <span class="logo-poe">POE</span><span class="logo-rj">RJ</span>
+        <svg viewBox="0 0 72 44" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 4l11 4 12 22"/>
+          <path d="M16 11h53L53 28H25z" fill="currentColor"/>
+          <path d="M53 28l5 6"/>
+          <circle cx="59" cy="37" r="5"/>
+        </svg>
+      </a>
+      <nav aria-label="Principal">
+        <ul class="nav">
+          <li><a href="/public/html/index.html">Início</a></li>
+          <li><a href="/public/html/estatisticas.html">Estatísticas</a></li>
+          <li><a href="/public/html/tabelas.html">Tabelas</a></li>
+          <li><a href="/public/html/objetivo.html" aria-current="page">Objetivo</a></li>
+          <li><a href="/public/html/ia.html">Pergunte à IA</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <div class="xadrez" aria-hidden="true"></div>
+
+  <main>
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Sobre o projeto</span>
+        <h1 class="page-title">Objetivo do POERJ</h1>
+      </div>
+
+      <div class="objetivo-intro">
+        <div>
+          <p class="lead">O POERJ surgiu com o objetivo de oferecer <strong>transparência para todos os cidadãos</strong> sobre as obras públicas do Estado do Rio de Janeiro.</p>
+          <p>Reunimos em um só lugar informações sobre onde cada obra está, quanto custa, em que fase se encontra e quando deve ser entregue. A ideia é que qualquer pessoa, sem conhecimento técnico, consiga entender e fiscalizar o uso do dinheiro público na sua cidade.</p>
+        </div>
+        <blockquote class="citacao">
+          <p>Informação pública só é pública quando todo mundo consegue entender.</p>
+          <small>Princípio que guia o POERJ</small>
+        </blockquote>
+      </div>
+
+      <div class="pilares">
+        <article class="pilar">
+          <div class="pilar-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <h3>Transparência</h3>
+          <p>Valores, prazos e situação de cada obra visíveis para qualquer cidadão.</p>
+        </article>
+        <article class="pilar">
+          <div class="pilar-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+          <h3>Dados acessíveis</h3>
+          <p>Estatísticas e tabelas filtráveis no lugar de planilhas difíceis de ler.</p>
+        </article>
+        <article class="pilar">
+          <div class="pilar-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <h3>Participação</h3>
+          <p>Um assistente que responde dúvidas em linguagem simples, a qualquer hora.</p>
+        </article>
+      </div>
+
+      <div class="fluxo">
+        <h2>Como os dados chegam até você</h2>
+        <ol>
+          <li><strong>Banco MySQL</strong><span>Base com o cadastro das obras do estado.</span></li>
+          <li><strong>API Node.js + Express</strong><span>Rotas que consultam e organizam os dados.</span></li>
+          <li><strong>Site POERJ</strong><span>Estatísticas, tabelas e o chat consomem a API.</span></li>
+          <li><strong>Cidadão</strong><span>Consulta, compara e acompanha cada obra.</span></li>
+        </ol>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span><strong>POERJ</strong> — Portal de Obras do Estado do Rio de Janeiro</span>
+      <span>Projeto acadêmico · 2026</span>
+    </div>
+  </footer>
+</body>
+</html>

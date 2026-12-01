@@ -7,7 +7,8 @@ const mysqlconnection = mysql.createConnection({
     user: process.env.DB_USER || 'root',
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME || 'obras_rj',
-    multipleStatements: true
+    multipleStatements: true,
+    allowPublicKeyRetrieval: true
 });
 
 mysqlconnection.connect((err) => {

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0072bc" />
+  <title>Início — POERJ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/public/css/style.css" />
+  <script src="/public/js/home.js" defer></script>
+</head>
+<body>
+  <header class="site-header is-home">
+    <div class="container">
+      <a href="index.html" class="logo" aria-label="POERJ — página inicial">
+        <span class="logo-poe">POE</span><span class="logo-rj">RJ</span>
+        <svg viewBox="0 0 72 44" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 4l11 4 12 22"/>
+          <path d="M16 11h53L53 28H25z" fill="currentColor"/>
+          <path d="M53 28l5 6"/>
+          <circle cx="59" cy="37" r="5"/>
+        </svg>
+      </a>
+      <nav aria-label="Principal">
+        <ul class="nav">
+          <li><a href="/public/html/index.html" aria-current="page">Início</a></li>
+          <li><a href="/public/html/estatisticas.html">Estatísticas</a></li>
+          <li><a href="/public/html/tabelas.html">Tabelas</a></li>
+          <li><a href="/public/html/objetivo.html">Objetivo</a></li>
+          <li><a href="/public/html/ia.html">Pergunte à IA</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <div class="xadrez" aria-hidden="true"></div>
+
+  <main>
+    <section class="hero" aria-labelledby="titulo-inicio">
+      <div class="container">
+        <h1 id="titulo-inicio">Seja bem-vindo ao POERJ. <span>Cada obra do estado, à vista.</span></h1>
+        <p>O site de acompanhamento de obras do Estado do Rio de Janeiro. Consulte onde o dinheiro público está sendo aplicado, o andamento de cada obra e tire dúvidas com o nosso assistente.</p>
+        <!-- Preencha os <dd> com os dados das suas rotas -->
+        <dl class="hero-numeros">
+          <div><dt>Obras</dt><dd id="hero-total">—</dd></div>
+          <div><dt>Municípios</dt><dd id="hero-municipios">—</dd></div>
+          <div><dt>Investimento</dt><dd id="hero-investimento">—</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="atalhos" aria-labelledby="titulo-atalhos">
+      <div class="container">
+        <h2 id="titulo-atalhos">Por onde começar</h2>
+        <div class="atalhos-grid">
+        <a class="atalho" href="estatisticas.html">
+          <span class="atalho-num">01</span>
+          <h3>Dados estatísticos</h3>
+          <p>Indicadores e gráficos com o panorama geral das obras.</p>
+          <span class="atalho-seta">Ver estatísticas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="atalho" href="tabelas.html">
+          <span class="atalho-num">02</span>
+          <h3>Visualização de tabelas</h3>
+          <p>Filtre por município, área e status e encontre qualquer obra.</p>
+          <span class="atalho-seta">Abrir tabelas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="atalho" href="objetivo.html">
+          <span class="atalho-num">03</span>
+          <h3>Objetivo do POERJ</h3>
+          <p>Por que o projeto existe e de onde vêm os dados.</p>
+          <span class="atalho-seta">Conhecer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="atalho" href="ia.html">
+          <span class="atalho-num">04</span>
+          <h3>Pergunte para a IA</h3>
+          <p>Faça perguntas em linguagem natural sobre as obras.</p>
+          <span class="atalho-seta">Conversar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span><strong>POERJ</strong> — Portal de Obras do Estado do Rio de Janeiro</span>
+      <span>Projeto acadêmico · 2026</span>
+    </div>
+  </footer>
+</body>
+</html>

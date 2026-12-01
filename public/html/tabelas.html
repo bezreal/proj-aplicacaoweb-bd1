@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0072bc" />
+  <title>Tabelas — POERJ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/public/css/style.css" />
+  <script src="/public/js/tabelas.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="/public/html/index.html" class="logo" aria-label="POERJ — página inicial">
+        <span class="logo-poe">POE</span><span class="logo-rj">RJ</span>
+        <svg viewBox="0 0 72 44" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 4l11 4 12 22"/>
+          <path d="M16 11h53L53 28H25z" fill="currentColor"/>
+          <path d="M53 28l5 6"/>
+          <circle cx="59" cy="37" r="5"/>
+        </svg>
+      </a>
+      <nav aria-label="Principal">
+        <ul class="nav">
+          <li><a href="/public/html/index.html">Início</a></li>
+          <li><a href="/public/html/estatisticas.html">Estatísticas</a></li>
+          <li><a href="/public/html/tabelas.html" aria-current="page">Tabelas</a></li>
+          <li><a href="/public/html/objetivo.html">Objetivo</a></li>
+          <li><a href="/public/html/ia.html">Pergunte à IA</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <div class="xadrez" aria-hidden="true"></div>
+
+  <main>
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Base de dados</span>
+        <h1 class="page-title">Tabelas de obras</h1>
+        <p class="page-sub">Consulte os dados gerais das obras e a situação mais recente registrada.</p>
+      </div>
+
+      <div class="tabelas-lista">
+        <section class="painel">
+          <h2>Painel geral de obras</h2>
+          <p class="painel-sub">Obras ordenadas da maior para a menor porcentagem de execução.</p>
+          <div class="filtros" aria-label="Filtros do painel geral">
+            <div class="campo">
+              <label for="filtro-funcao">Função</label>
+              <input id="filtro-funcao" type="search" placeholder="Filtrar por função" />
+            </div>
+            <div class="campo">
+              <label for="filtro-municipio">Município</label>
+              <input id="filtro-municipio" type="search" placeholder="Filtrar por município" />
+            </div>
+            <div class="campo">
+              <label for="filtro-siafe">SIAFE</label>
+              <input id="filtro-siafe" type="search" placeholder="Filtrar por código SIAFE" />
+            </div>
+          </div>
+          <div class="tabela-topo">
+            <p id="contagem-painel" aria-live="polite">Carregando obras...</p>
+          </div>
+          <div class="tabela-wrap tabela-wrap--limitada">
+            <table>
+              <caption class="sr-only">Painel geral de obras cadastradas</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Obra</th>
+                  <th scope="col">Função</th>
+                  <th scope="col">Execução</th>
+                  <th scope="col">Município</th>
+                  <th scope="col">SIAFE</th>
+                  <th scope="col">Valor total</th>
+                  <th scope="col">Empresa responsável</th>
+                </tr>
+              </thead>
+              <tbody id="tabela-painel"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="painel">
+          <h2>Situação atual das obras</h2>
+          <p class="painel-sub">Até 10 obras com o status mais recente registrado no histórico.</p>
+          <div class="tabela-topo">
+            <p id="contagem-situacao" aria-live="polite">Carregando situações...</p>
+          </div>
+          <div class="tabela-wrap tabela-wrap--limitada">
+            <table>
+              <caption class="sr-only">Situação mais recente registrada para as obras</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Obra</th>
+                  <th scope="col">Execução</th>
+                  <th scope="col">Status atual</th>
+                  <th scope="col">Descrição</th>
+                  <th scope="col">Data de início</th>
+                  <th scope="col">Data de fim</th>
+                </tr>
+              </thead>
+              <tbody id="tabela-situacao"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span><strong>POERJ</strong> — Portal de Obras do Estado do Rio de Janeiro</span>
+      <span>Projeto acadêmico · 2026</span>
+    </div>
+  </footer>
+</body>
+</html>

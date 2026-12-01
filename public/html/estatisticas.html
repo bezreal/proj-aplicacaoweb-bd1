@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0072bc" />
+  <title>Estatísticas — POERJ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/public/css/style.css" />
+  <script src="/chartjs/chart.umd.min.js" defer></script>
+  <script src="/public/js/estatistica.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="/public/html/index.html" class="logo" aria-label="POERJ — página inicial">
+        <span class="logo-poe">POE</span><span class="logo-rj">RJ</span>
+        <svg viewBox="0 0 72 44" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 4l11 4 12 22"/>
+          <path d="M16 11h53L53 28H25z" fill="currentColor"/>
+          <path d="M53 28l5 6"/>
+          <circle cx="59" cy="37" r="5"/>
+        </svg>
+      </a>
+      <nav aria-label="Principal">
+        <ul class="nav">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="estatisticas.html" aria-current="page">Estatísticas</a></li>
+          <li><a href="tabelas.html">Tabelas</a></li>
+          <li><a href="objetivo.html">Objetivo</a></li>
+          <li><a href="ia.html">Pergunte à IA</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <div class="xadrez" aria-hidden="true"></div>
+
+  <main>
+    <div class="container">
+      <div class="page-head">
+        <span class="eyebrow">Panorama</span>
+        <h1 class="page-title">Principais estatísticas</h1>
+        <p class="page-sub">Números consolidados a partir da base de obras do Estado do Rio de Janeiro.</p>
+      </div>
+
+      <div class="kpis">
+        <article class="kpi kpi--verde">
+          <span class="kpi-label">Obras concluídas</span>
+          <div><div class="kpi-valor" id="kpi-concluidas">—</div><div class="kpi-extra">do total de obras</div></div>
+        </article>
+        <article class="kpi kpi--azul">
+          <span class="kpi-label">Total de obras acompanhadas</span>
+          <div><div class="kpi-valor" id="kpi-total">—</div><div class="kpi-extra">em todo o estado</div></div>
+        </article>
+        <article class="kpi kpi--vermelho">
+          <span class="kpi-label">Atrasadas ou paralisadas</span>
+          <div><div class="kpi-valor" id="kpi-atrasadas">—</div><div class="kpi-extra">do total de obras</div></div>
+        </article>
+        <article class="kpi kpi--dourado">
+          <span class="kpi-label">Investimento total previsto</span>
+          <div><div class="kpi-valor" id="kpi-investimento">—</div><div class="kpi-extra">soma de todos os contratos</div></div>
+        </article>
+      </div>
+
+      <div class="graficos">
+        <article class="painel">
+          <h2>Municípios com maior investimento</h2>
+          <p class="painel-sub">Ranking dos 10 municípios com maior investimento total; passe o mouse para ver a quantidade de obras</p>
+          <div class="grafico-box">
+            <canvas id="grafico-municipios"></canvas>
+          </div>
+        </article>
+        <article class="painel">
+          <h2>Obras por função/área</h2>
+          <p class="painel-sub">Quantidade de obras agrupadas por função</p>
+          <div class="grafico-box">
+            <canvas id="grafico-area"></canvas>
+          </div>
+        </article>
+        <article class="painel">
+          <h2>Ranking de empresas contratadas</h2>
+          <p class="painel-sub">Passe o mouse no gráfico para ver contratos e obras</p>
+          <div class="grafico-box">
+            <canvas id="grafico-empresas"></canvas>
+          </div>
+        </article>
+        <article class="painel">
+          <h2>Contratos acima da média</h2>
+          <p class="painel-sub">Passe o mouse para ver a empresa e a data de assinatura</p>
+          <div class="grafico-box">
+            <canvas id="grafico-contratos"></canvas>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span><strong>POERJ</strong> — Portal de Obras do Estado do Rio de Janeiro</span>
+      <span>Projeto acadêmico · 2026</span>
+    </div>
+  </footer>
+</body>
+</html>
