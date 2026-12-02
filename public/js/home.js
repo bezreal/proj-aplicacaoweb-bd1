@@ -23,7 +23,12 @@ async function carregarDadosTelaInicial() {
         //atualiza os elementos do html com os dados recebidos
         document.getElementById('hero-total').textContent = Number(obrasResponse.totalObras).toLocaleString('pt-BR');
         document.getElementById('hero-municipios').textContent = Number(municipiosResponse.totalMunicipios).toLocaleString('pt-BR');
-        document.getElementById('hero-investimento').textContent = Number(investimentoResponse.totalInvestimento).toLocaleString('pt-BR');
+        document.getElementById('hero-investimento').textContent =
+            Number(investimentoResponse.totalInvestimento).toLocaleString('pt-BR', {
+                style: 'currency',
+                currency: 'BRL',
+                maximumFractionDigits: 0
+            });
     }
     catch (error) {
         console.error('Erro ao carregar dados da tela inicial:', error);

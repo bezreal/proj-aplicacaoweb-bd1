@@ -5,10 +5,16 @@ const router = express.Router();
 router.get('/obrasConcluidas', async (req, res) => {
     try {
         const [rows] = await connection.promise().query(`
-            SELECT COUNT(DISTINCT o.id) AS totalObrasConcluidas
-            FROM historico_obra h
-            INNER JOIN obra o ON h.fk_Obra_id = o.id
-            WHERE h.fk_Situacao_nome = 'Concluido';
+            SELECT COUNT(DISTINCT Obra.id) AS totalObrasConcluidas
+            FROM Obra
+            INNER JOIN historico_obra ON historico_obra.fk_Obra_id = Obra.id
+            INNER JOIN situacao ON situacao.nome = historico_obra.fk_Situacao_nome
+            WHERE historico_obra.data_inicio = (
+                SELECT MAX(historico_recente.data_inicio)
+                FROM historico_obra AS historico_recente
+                WHERE historico_recente.fk_Obra_id = Obra.id
+            )
+            AND situacao.nome = 'Concluido';
         `);
 
         const totalObrasConcluidas = rows[0].totalObrasConcluidas;
@@ -20,29 +26,51 @@ router.get('/obrasConcluidas', async (req, res) => {
     }
 });
 
-router.get('/obrasAcompanhadas', async (req, res) => {
+router.get('/mediaConclusaoObras', async (req, res) => {
     try {
         const [rows] = await connection.promise().query(`
-            SELECT COUNT(id) AS totalObrasAcompanhadas
-            FROM obra;
+            SELECT
+                AVG(dias) AS media_dias,
+                AVG(dias) / 365.25 AS media_anos
+            FROM (
+                SELECT
+                    licitacao.fk_Obra_id,
+                    DATEDIFF(conclusao.data_conclusao, licitacao.data_litigio) AS dias
+                FROM (
+                    SELECT fk_Obra_id, MIN(data_inicio) AS data_litigio
+                    FROM historico_obra
+                    WHERE fk_Situacao_nome = 'LICITAÇÃO INTERNA'
+                    GROUP BY fk_Obra_id
+                ) AS licitacao
+                INNER JOIN (
+                    SELECT fk_Obra_id, MAX(data_inicio) AS data_conclusao
+                    FROM historico_obra
+                    WHERE fk_Situacao_nome = 'CONCLUÍDO'
+                    GROUP BY fk_Obra_id
+                ) AS conclusao ON conclusao.fk_Obra_id = licitacao.fk_Obra_id
+            ) AS tempo;
         `);
 
-        const totalObrasAcompanhadas = rows[0].totalObrasAcompanhadas;
-        res.json({ totalObrasAcompanhadas });
+        res.json({ mediaAnos: rows[0].media_anos });
     }
     catch (error) {
-        console.error('Erro ao buscar total de obras acompanhadas:', error);
-        res.status(500).json({ error: 'Erro ao buscar total de obras acompanhadas' });
+        console.error('Erro ao buscar média de conclusão das obras:', error);
+        res.status(500).json({ error: 'Erro ao buscar média de conclusão das obras' });
     }
 });
 
 router.get('/obrasSuspensas', async (req, res) => {
     try {
         const [rows] = await connection.promise().query(`
-            SELECT COUNT(DISTINCT o.id) AS totalObrasSuspensas
-            FROM historico_obra h
-            INNER JOIN obra o ON h.fk_Obra_id = o.id
-            WHERE h.fk_Situacao_nome = 'Suspenso';
+            SELECT COUNT(DISTINCT Obra.id) AS totalObrasSuspensas
+            FROM Obra
+            INNER JOIN historico_obra ON historico_obra.fk_Obra_id = Obra.id
+            WHERE historico_obra.data_inicio = (
+                SELECT MAX(historico_recente.data_inicio)
+                FROM historico_obra AS historico_recente
+                WHERE historico_recente.fk_Obra_id = Obra.id
+            )
+            AND historico_obra.fk_Situacao_nome = 'Suspenso';
         `);
 
         const totalObrasSuspensas = rows[0].totalObrasSuspensas;

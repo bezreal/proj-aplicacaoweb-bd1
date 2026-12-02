@@ -43,7 +43,12 @@ municipio(nome,codigo_ibge); contrato(siafe,data_assinatura,valor_contrato,valor
 empresa(CNPJ,Nome); historico_obra(fk_Situacao_nome,fk_Obra_id,data_inicio,data_fim); situacao(nome,descricao).
 Junções: obra.fk_Municipio_nome=municipio.nome; obra.fk_Contrato_siafe=contrato.siafe;
 contrato.fk_Empresa_CNPJ=empresa.CNPJ; historico_obra.fk_Obra_id=obra.id;
-historico_obra.fk_Situacao_nome=situacao.nome. Use LIMIT 50 para listas.
+historico_obra.fk_Situacao_nome=situacao.nome.
+Para contar obras concluídas, considere somente o status mais recente de cada obra
+(MAX(historico_obra.data_inicio) por obra), filtre situacao.nome='Concluido' (status
+exibido como CONCLUÍDO) e conte COUNT(DISTINCT obra.id). Não use porcentagem_execucao
+como substituto do status.
+Use LIMIT 50 para listas.
 Pergunta: ${pergunta}`;
 
         const consulta = (await perguntarGemini(promptConsulta))
@@ -58,6 +63,7 @@ Pergunta: ${pergunta}`;
         const [dados] = await banco.query(consulta);
         const promptResposta = `Responda em português simples usando somente estes dados. Não invente informações.
 Se a lista estiver vazia, diga que não encontrou registros.
+Repita os números exatamente como aparecem nos dados; não recalcule nem altere valores.
 Pergunta: ${pergunta}
 Dados: ${JSON.stringify(dados)}`;
 

@@ -1,15 +1,15 @@
 async function carregarEstatisticas() {
     try {
-        const [resObrasConcluidas, resObrasAcompanhadas, resObrasSuspensas, resInvestimentoPrevisto] = await Promise.all([
+        const [resObrasConcluidas, resMediaConclusao, resObrasSuspensas, resInvestimentoPrevisto] = await Promise.all([
             fetch('/api/obrasConcluidas'),
-            fetch('/api/obrasAcompanhadas'),
+            fetch('/api/mediaConclusaoObras'),
             fetch('/api/obrasSuspensas'),
             fetch('/api/investimentoPrevisto')
         ]);
 
         if (
             !resObrasConcluidas.ok ||
-            !resObrasAcompanhadas.ok ||
+            !resMediaConclusao.ok ||
             !resObrasSuspensas.ok ||
             !resInvestimentoPrevisto.ok
         ) {
@@ -18,26 +18,31 @@ async function carregarEstatisticas() {
 
         const [
             obrasConcluidasResponse,
-            obrasAcompanhadasResponse,
+            mediaConclusaoResponse,
             obrasSuspensasResponse,
             investimentoPrevistoResponse
         ] = await Promise.all([
             resObrasConcluidas.json(),
-            resObrasAcompanhadas.json(),
+            resMediaConclusao.json(),
             resObrasSuspensas.json(),
             resInvestimentoPrevisto.json()
         ]);
 
         document.getElementById('kpi-concluidas').textContent =
             Number(obrasConcluidasResponse.totalObrasConcluidas).toLocaleString('pt-BR');
-        document.getElementById('kpi-total').textContent =
-            Number(obrasAcompanhadasResponse.totalObrasAcompanhadas).toLocaleString('pt-BR');
-        document.getElementById('kpi-atrasadas').textContent =
+        document.getElementById('kpi-media-anos').textContent =
+            mediaConclusaoResponse.mediaAnos == null
+                ? '—'
+                : `${Number(mediaConclusaoResponse.mediaAnos).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} anos`;
+        document.getElementById('kpi-paralisadas').textContent =
             Number(obrasSuspensasResponse.totalObrasSuspensas).toLocaleString('pt-BR');
         document.getElementById('kpi-investimento').textContent =
             Number(investimentoPrevistoResponse.totalInvestimentoPrevisto).toLocaleString('pt-BR', {
                 style: 'currency',
-                currency: 'BRL'
+                currency: 'BRL',
+                notation: 'compact',
+                compactDisplay: 'short',
+                maximumFractionDigits: 1
             });
     } catch (error) {
         console.error('Erro ao carregar estatísticas:', error);
